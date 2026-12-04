@@ -1,13 +1,13 @@
 namespace InvoiceTotal
 {
-    public partial class Form1 : Form
+    public partial class frmInvoiceTotal : Form
     {
-        public Form1()
+        public frmInvoiceTotal()
         {
             InitializeComponent();
         }
 
-        const decimal SalesTaxPct = 7.75m;
+        decimal SalesTaxPct = 7.75m;
 
         private void btnCalculate_Click(object sender, EventArgs e)
         {
@@ -42,6 +42,10 @@ namespace InvoiceTotal
 
             errorMessage += IsPresent(txtProductTotal.Text, "Subtotal");
             errorMessage += IsDecimal(txtProductTotal.Text, "Subtotal");
+            errorMessage += IsWithinRange(txtProductTotal.Text, "Subtotal", 0, 1000000);
+            // Final Step
+            errorMessage += IsPresent(SalesTaxPct.ToString(), "Subtotal");
+            errorMessage += IsDecimal(SalesTaxPct.ToString(), "Subtotal");
             errorMessage += IsWithinRange(txtProductTotal.Text, "Subtotal", 0, 1000000);
 
             if (errorMessage != "")
@@ -89,6 +93,27 @@ namespace InvoiceTotal
         private void btnExit_Click(object sender, EventArgs e)
         {
             this.Close();
+        }
+
+        private void btnChangePercent_Click(object sender, EventArgs e)
+        {
+
+            Form salesTaxForm = new frmSalesTax();
+            DialogResult newTaxPct = salesTaxForm.ShowDialog();
+
+            if (newTaxPct == DialogResult.OK)
+            {
+                SalesTaxPct = Convert.ToDecimal(salesTaxForm.Tag?.ToString());
+
+                lblTaxPct.Text = "Tax (" + SalesTaxPct + "%):";
+                SalesTaxPct *= .02m;
+
+
+                //lblTaxPct.Text = "Tax (" + String.Format("{0;p}", finalResult) + ")";
+                //SalesTaxPct = Convert.ToDecimal(salesTaxForm.Tag?.ToString());
+
+            }
+
         }
     }
 }

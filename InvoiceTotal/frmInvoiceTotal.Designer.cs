@@ -1,6 +1,6 @@
 ﻿namespace InvoiceTotal
 {
-    partial class Form1
+    partial class frmInvoiceTotal
     {
         /// <summary>
         ///  Required designer variable.
@@ -35,11 +35,12 @@
             txtSubtotal = new TextBox();
             label3 = new Label();
             txtTax = new TextBox();
-            label4 = new Label();
+            lblTaxPct = new Label();
             txtTotal = new TextBox();
             label5 = new Label();
             btnCalculate = new Button();
             btnExit = new Button();
+            btnChangePercent = new Button();
             SuspendLayout();
             // 
             // label1
@@ -113,16 +114,16 @@
             txtTax.TabIndex = 7;
             txtTax.TabStop = false;
             // 
-            // label4
+            // lblTaxPct
             // 
-            label4.AutoSize = true;
-            label4.Location = new Point(19, 100);
-            label4.Margin = new Padding(2, 0, 2, 0);
-            label4.Name = "label4";
-            label4.Size = new Size(69, 15);
-            label4.TabIndex = 6;
-            label4.Text = "Tax (7.75%):";
-            label4.TextAlign = ContentAlignment.MiddleLeft;
+            lblTaxPct.AutoSize = true;
+            lblTaxPct.Location = new Point(19, 100);
+            lblTaxPct.Margin = new Padding(2, 0, 2, 0);
+            lblTaxPct.Name = "lblTaxPct";
+            lblTaxPct.Size = new Size(69, 15);
+            lblTaxPct.TabIndex = 6;
+            lblTaxPct.Text = "Tax (7.75%):";
+            lblTaxPct.TextAlign = ContentAlignment.MiddleLeft;
             // 
             // txtTotal
             // 
@@ -131,7 +132,7 @@
             txtTotal.Name = "txtTotal";
             txtTotal.ReadOnly = true;
             txtTotal.Size = new Size(106, 23);
-            txtTotal.TabIndex = 9;
+            txtTotal.TabIndex = 10;
             txtTotal.TabStop = false;
             // 
             // label5
@@ -140,8 +141,8 @@
             label5.Location = new Point(19, 127);
             label5.Margin = new Padding(2, 0, 2, 0);
             label5.Name = "label5";
-            label5.Size = new Size(35, 15);
-            label5.TabIndex = 8;
+            label5.Size = new Size(36, 15);
+            label5.TabIndex = 9;
             label5.Text = "Total:";
             label5.TextAlign = ContentAlignment.MiddleLeft;
             // 
@@ -151,7 +152,7 @@
             btnCalculate.Margin = new Padding(2);
             btnCalculate.Name = "btnCalculate";
             btnCalculate.Size = new Size(75, 23);
-            btnCalculate.TabIndex = 10;
+            btnCalculate.TabIndex = 11;
             btnCalculate.Text = "&Calculate";
             btnCalculate.UseVisualStyleBackColor = true;
             btnCalculate.Click += btnCalculate_Click;
@@ -162,24 +163,35 @@
             btnExit.Margin = new Padding(2);
             btnExit.Name = "btnExit";
             btnExit.Size = new Size(75, 23);
-            btnExit.TabIndex = 11;
+            btnExit.TabIndex = 12;
             btnExit.Text = "E&xit";
             btnExit.UseVisualStyleBackColor = true;
             btnExit.Click += btnExit_Click;
             // 
-            // Form1
+            // btnChangePercent
+            // 
+            btnChangePercent.Location = new Point(253, 97);
+            btnChangePercent.Name = "btnChangePercent";
+            btnChangePercent.Size = new Size(101, 23);
+            btnChangePercent.TabIndex = 8;
+            btnChangePercent.Text = "Change &Percent";
+            btnChangePercent.UseVisualStyleBackColor = true;
+            btnChangePercent.Click += btnChangePercent_Click;
+            // 
+            // frmInvoiceTotal
             // 
             AcceptButton = btnCalculate;
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             CancelButton = btnExit;
             ClientSize = new Size(366, 199);
+            Controls.Add(btnChangePercent);
             Controls.Add(btnExit);
             Controls.Add(btnCalculate);
             Controls.Add(txtTotal);
             Controls.Add(label5);
             Controls.Add(txtTax);
-            Controls.Add(label4);
+            Controls.Add(lblTaxPct);
             Controls.Add(txtSubtotal);
             Controls.Add(label3);
             Controls.Add(txtDiscountAmount);
@@ -187,7 +199,7 @@
             Controls.Add(txtProductTotal);
             Controls.Add(label1);
             Margin = new Padding(2);
-            Name = "Form1";
+            Name = "frmInvoiceTotal";
             StartPosition = FormStartPosition.CenterScreen;
             Text = "Invoice Total";
             ResumeLayout(false);
@@ -203,10 +215,11 @@
         private TextBox txtSubtotal;
         private Label label3;
         private TextBox txtTax;
-        private Label label4;
+        private Label lblTaxPct;
         private TextBox txtTotal;
         private Label label5;
         private Button btnCalculate;
         private Button btnExit;
+        private Button btnChangePercent;
     }
 }

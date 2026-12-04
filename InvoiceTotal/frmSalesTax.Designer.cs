@@ -28,12 +28,69 @@
         /// </summary>
         private void InitializeComponent()
         {
-            this.components = new System.ComponentModel.Container();
-            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(800, 450);
-            this.Text = "frmSalesTax";
+            label1 = new Label();
+            txtSalesTaxPct = new TextBox();
+            btnOk = new Button();
+            btnCancel = new Button();
+            SuspendLayout();
+            // 
+            // label1
+            // 
+            label1.AutoSize = true;
+            label1.Location = new Point(12, 25);
+            label1.Name = "label1";
+            label1.Size = new Size(74, 15);
+            label1.TabIndex = 0;
+            label1.Text = "Sales tax pct:";
+            // 
+            // txtSalesTaxPct
+            // 
+            txtSalesTaxPct.Location = new Point(103, 22);
+            txtSalesTaxPct.Name = "txtSalesTaxPct";
+            txtSalesTaxPct.Size = new Size(139, 23);
+            txtSalesTaxPct.TabIndex = 1;
+            // 
+            // btnOk
+            // 
+            btnOk.Location = new Point(11, 60);
+            btnOk.Name = "btnOk";
+            btnOk.Size = new Size(75, 23);
+            btnOk.TabIndex = 2;
+            btnOk.Text = "&OK";
+            btnOk.UseVisualStyleBackColor = true;
+            btnOk.Click += btnOk_Click;
+            // 
+            // btnCancel
+            // 
+            btnCancel.Location = new Point(167, 60);
+            btnCancel.Name = "btnCancel";
+            btnCancel.Size = new Size(75, 23);
+            btnCancel.TabIndex = 3;
+            btnCancel.Text = "&Cancel";
+            btnCancel.UseVisualStyleBackColor = true;
+            // 
+            // frmSalesTax
+            // 
+            AcceptButton = btnOk;
+            AutoScaleDimensions = new SizeF(7F, 15F);
+            AutoScaleMode = AutoScaleMode.Font;
+            CancelButton = btnCancel;
+            ClientSize = new Size(265, 97);
+            Controls.Add(btnCancel);
+            Controls.Add(btnOk);
+            Controls.Add(txtSalesTaxPct);
+            Controls.Add(label1);
+            Name = "frmSalesTax";
+            Text = "Sales Tax";
+            ResumeLayout(false);
+            PerformLayout();
         }
 
         #endregion
+
+        private Label label1;
+        private TextBox txtSalesTaxPct;
+        private Button btnOk;
+        private Button btnCancel;
     }
 }
