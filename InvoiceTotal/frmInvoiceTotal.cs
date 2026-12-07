@@ -43,10 +43,6 @@ namespace InvoiceTotal
             errorMessage += IsPresent(txtProductTotal.Text, "Subtotal");
             errorMessage += IsDecimal(txtProductTotal.Text, "Subtotal");
             errorMessage += IsWithinRange(txtProductTotal.Text, "Subtotal", 0, 1000000);
-            // Final Step
-            errorMessage += IsPresent(SalesTaxPct.ToString(), "Subtotal");
-            errorMessage += IsDecimal(SalesTaxPct.ToString(), "Subtotal");
-            errorMessage += IsWithinRange(txtProductTotal.Text, "Subtotal", 0, 1000000);
 
             if (errorMessage != "")
             {
@@ -106,7 +102,7 @@ namespace InvoiceTotal
                 SalesTaxPct = Convert.ToDecimal(salesTaxForm.Tag?.ToString());
 
                 lblTaxPct.Text = "Tax (" + SalesTaxPct + "%):";
-                SalesTaxPct *= .02m;
+                SalesTaxPct *= .01m;
 
 
                 //lblTaxPct.Text = "Tax (" + String.Format("{0;p}", finalResult) + ")";
